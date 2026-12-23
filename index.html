@@ -1324,7 +1324,7 @@ function setWorld(toPersonal, animate){
   body.classList.toggle("personal", personal);
   switchBtn.textContent = personal ? "Recruiter site" : "Personal site";
   if (footerSwitch) footerSwitch.textContent = personal ? "Recruiter site" : "Personal site";
-  playBtn.innerHTML = personal ? "▶&nbsp; Play · 2 min" : "▶&nbsp; Play · 40s";
+  playBtn.innerHTML = personal ? "▶&nbsp; Play · 80 sec" : "▶&nbsp; Play · 40s";
   if (window.__flipWorld) window.__flipWorld(personal, animate && !reduced);
   renderSkill(activeSkill);
 }
@@ -1457,11 +1457,11 @@ document.getElementById("resumeClose").addEventListener("click", closeResume);
 modal.addEventListener("click", function(e){ if (e.target === modal) closeResume(); });
 document.addEventListener("keydown", function(e){ if (e.key === "Escape") closeResume(); });
 
-/* ============ tours: recruiter (39.2s) and personal (104.2s) ============
+/* ============ tours: recruiter (38.1s) and personal (77.4s) ============
    One slim pill at the bottom; the stop behind it stays readable.
    Each stop has a travel time (move) and a dwell (hold). Totals are
    the sum of both, so the caps hold end to end: recruiter under
-   40 seconds, personal under 120. Starting one stops the other;
+   40 seconds, personal under 80. Starting one stops the other;
    the world toggle, a rail dot, scrolling or Escape stops either. */
 var tourBar = document.getElementById("tourBar");
 var tourCaption = document.getElementById("tourCaption");
@@ -1485,22 +1485,22 @@ var TOURS = {
     { id:"s-finale",    move:1300, hold:2800, at:0.38, cap:"If you're hiring, I'd like to talk. Resume in the tabs." }
   ]},
   personal: { label: "Personal tour", personal: true, stops: [
-    { id:"s-hero",      move:700,  hold:5500, cap:"The places I have lived, and what it was like there." },
-    { id:"s-ambikapur", move:1900, hold:6000, cap:"Ambikapur. Home. School at Ambika Mission School." },
-    { id:"s-kota",      move:1800, hold:5000, cap:"Kota, for JEE prep. No photo from those years." },
-    { id:"s-warangal",  move:1800, hold:6000, cap:"Warangal. Traditional day at NIT Warangal." },
-    { id:"s-hyderabad", move:1800, hold:4500, cap:"Hyderabad. GATE coaching in 2019, and a sightseeing trip in 2016." },
-    { id:"s-guwahati",  move:1800, hold:6000, cap:"Guwahati. Graduation day at IIT Guwahati." },
-    { id:"s-delhi",     move:1800, hold:5500, cap:"Delhi. Work first, India Gate on a day off." },
-    { id:"s-pune",      move:1800, hold:4500, cap:"Pune. A summer at Cummins." },
-    { id:"s-delhi-mba", move:1800, hold:5500, cap:"Back to Delhi. Zanskar Hostel, IIT Delhi." },
-    { id:"s-travel",    move:2000, hold:8000, at:0.36, acc:{ group:0, items:[0,3] },
+    { id:"s-hero",      move:600,  hold:3600, cap:"The places I have lived, and what it was like there." },
+    { id:"s-ambikapur", move:1400, hold:4200, cap:"Ambikapur. Home. School at Ambika Mission School." },
+    { id:"s-kota",      move:1300, hold:3200, cap:"Kota, for JEE prep. No photo from those years." },
+    { id:"s-warangal",  move:1300, hold:4200, cap:"Warangal. Traditional day at NIT Warangal." },
+    { id:"s-hyderabad", move:1300, hold:3200, cap:"Hyderabad. GATE coaching in 2019, and a sightseeing trip in 2016." },
+    { id:"s-guwahati",  move:1300, hold:4200, cap:"Guwahati. Graduation day at IIT Guwahati." },
+    { id:"s-delhi",     move:1300, hold:3500, cap:"Delhi. Work first, India Gate on a day off." },
+    { id:"s-pune",      move:1300, hold:3000, cap:"Pune. A summer at Cummins." },
+    { id:"s-delhi-mba", move:1300, hold:3500, cap:"Back to Delhi. Zanskar Hostel, IIT Delhi." },
+    { id:"s-travel",    move:1500, hold:5800, at:0.36, acc:{ group:0, items:[0,3] },
       cap:"14 states so far. Jaipur first, then the treks." },
-    { id:"s-travel",    move:1500, hold:8000, at:0.68, acc:{ group:1, items:[1,2] },
+    { id:"s-travel",    move:1200, hold:5800, at:0.68, acc:{ group:1, items:[1,2] },
       cap:"Agra, Amritsar, Solang, Vizag, Vrindavan, Durg." },
-    { id:"s-life",      move:2000, hold:7500, at:0.34, cap:"Badminton, and training. 82.5 to 74.3 kg in 50 days." },
-    { id:"s-life",      move:1500, hold:7500, at:0.72, cap:"A badminton prize, cricket, volunteering, and Dogesh." },
-    { id:"s-finale",    move:2000, hold:7000, at:0.38, cap:"Seven places lived in, 14 states travelled. Delhi now." }
+    { id:"s-life",      move:1500, hold:5200, at:0.34, cap:"Badminton, and training. 82.5 to 74.3 kg in 50 days." },
+    { id:"s-life",      move:1200, hold:5200, at:0.72, cap:"A badminton prize, cricket, volunteering, and Dogesh." },
+    { id:"s-finale",    move:1500, hold:4800, at:0.38, cap:"Seven places lived in, 14 states travelled. Delhi now." }
   ]}
 };
 var tour = null;
